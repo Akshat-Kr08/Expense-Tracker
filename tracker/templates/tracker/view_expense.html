@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block title %}View Expense - Expense Tracker{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-10">
+        <div class="card">
+            <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                <h4 class="mb-0"><i class="fas fa-wallet"></i> View Expense</h4>
+                <a href="{% url 'export_expense' %}" class="btn btn-success btn-sm">
+                    <i class="fas fa-file-excel"></i> Export to Excel
+                </a>
+            </div>
+            <div class="card-body">
+                {% if expense %}
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Category</th>
+                                <th>Amount</th>
+                                <th>Date</th>
+                                <th>Description</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for exp in expense %}
+                            <tr>
+                                <td>{{ exp.category }}</td>
+                                <td>₹{{ exp.amount }}</td>
+                                <td>{{ exp.date|date:"M d, Y" }}</td>
+                                <td>{{ exp.description }}</td>
+                                <td>
+                                    <a href="{% url 'delete_expense' exp.pk %}" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure you want to delete this expense?');">
+                                        <i class="fas fa-trash-alt"></i> Delete
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <p>No expense records found.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
